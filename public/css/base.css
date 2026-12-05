@@ -804,6 +804,41 @@ input::placeholder { color: var(--text-muted); }
   accent-color: var(--accent);
 }
 
+/* --- Landing screen color/avatar pickers --- */
+.color-swatch-label,
+.avatar-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.color-swatch-label:hover,
+.avatar-option:hover {
+  transform: scale(1.1);
+}
+.color-swatch-label input,
+.avatar-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.color-swatch-label .color-swatch,
+.avatar-option .avatar-emoji {
+  pointer-events: none;
+}
+.color-swatch-label.active,
+.avatar-option.active {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.color-swatch-label.active .color-swatch,
+.avatar-option.active .avatar-emoji {
+  transform: scale(1.15);
+}
+
 /* --- Responsive --- */
 @media (max-width: 480px) {
   :root { --header-height: 56px; --composer-height: 68px; }
