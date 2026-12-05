@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5C9A"/>
+      <stop offset="50%" stop-color="#C9B6FF"/>
+      <stop offset="100%" stop-color="#B8F2E6"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bgGrad)"/>
+
+  <!-- Mascot face -->
+  <g transform="translate(256, 320)" filter="url(#glow)">
+    <!-- Head -->
+    <ellipse cx="0" cy="0" rx="140" ry="100" fill="#FFF0F6"/>
+    <!-- Ears -->
+    <ellipse cx="-80" cy="-90" rx="50" ry="65" fill="#FFF0F6"/>
+    <ellipse cx="80" cy="-90" rx="50" ry="65" fill="#FFF0F6"/>
+    <ellipse cx="-80" cy="-90" rx="28" ry="38" fill="#FFC8E0"/>
+    <ellipse cx="80" cy="-90" rx="28" ry="38" fill="#FFC8E0"/>
+    <!-- Eyes -->
+    <g>
+      <circle cx="-45" cy="-10" r="35" fill="#5A3A4A"/>
+      <circle cx="-35" cy="-18" r="14" fill="white"/>
+      <circle cx="-30" cy="-22" r="6" fill="white"/>
+      <circle cx="45" cy="-10" r="35" fill="#5A3A4A"/>
+      <circle cx="55" cy="-18" r="14" fill="white"/>
+      <circle cx="60" cy="-22" r="6" fill="white"/>
+    </g>
+    <!-- Blush -->
+    <circle cx="-70" cy="25" r="22" fill="#FF8FB8" opacity="0.5"/>
+    <circle cx="70" cy="25" r="22" fill="#FF8FB8" opacity="0.5"/>
+    <!-- Mouth -->
+    <path d="M-35 45 Q0 60 35 45" stroke="#5A3A4A" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#FFD700" opacity="0.9">
+    <polygon points="120,120 124,135 140,135 127,145 130,160 120,152 110,160 113,145 100,135 116,135"/>
+    <polygon points="390,140 393,150 405,150 396,157 398,168 390,161 382,168 384,157 375,150 387,150" transform="scale(0.7)"/>
+    <polygon points="180,400 183,410 195,410 187,417 190,428 180,421 170,428 173,417 165,410 177,410" transform="scale(0.6)"/>
+    <polygon points="330,380 333,388 342,388 335,394 337,402 330,397 323,402 325,394 318,388 327,388" transform="scale(0.8)"/>
+  </g>
+
+  <!-- Small hearts -->
+  <g fill="#FF8FB8" opacity="0.7">
+    <path d="M80 80 Q90 70 100 80 Q110 70 100 90 Q90 100 80 90 Q70 100 80 80" transform="scale(0.5)"/>
+    <path d="M430 430 Q440 420 450 430 Q460 420 450 440 Q440 450 430 440 Q420 450 430 430" transform="scale(0.4)"/>
+  </g>
+</svg>

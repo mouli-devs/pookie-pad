@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Pookie Pad - Private chat for best friends
+# No indexing, no crawling, no archiving

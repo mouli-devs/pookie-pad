@@ -1,0 +1,243 @@
+/* ========================================
+   Pookie Pad — Doodle Canvas Styles
+   Send-a-doodle modal + Live shared wall
+   ======================================== */
+
+.doodle-modal-content,
+.live-doodle-content {
+  max-width: 100%;
+  max-height: 95vh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  animation: slideUp 300ms var(--spring);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.doodle-canvas-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg);
+  overflow: hidden;
+  touch-action: none;
+}
+.doodle-modal-content .doodle-canvas-wrap {
+  max-height: 60vh;
+  min-height: 300px;
+}
+.live-doodle-content .doodle-canvas-wrap.fullscreen {
+  max-height: calc(95vh - 140px);
+  width: 100%;
+}
+
+.doodle-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-medium);
+  touch-action: none;
+  cursor: crosshair;
+}
+.doodle-canvas:focus { outline: none; box-shadow: var(--focus-ring), var(--shadow-medium); }
+
+/* Canvas background patterns */
+.doodle-canvas-wrap[data-bg="dots"] {
+  background-image: radial-gradient(circle, var(--border-soft) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+.doodle-canvas-wrap[data-bg="lines"] {
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 19px, var(--border-soft) 20px);
+}
+.doodle-canvas-wrap[data-bg="grid"] {
+  background-image:
+    linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.doodle-canvas-wrap[data-bg="gradient"] {
+  background: linear-gradient(135deg, var(--accent-soft), var(--secondary-soft), var(--mint-soft), var(--peach-soft));
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Cursor layer for live doodle */
+.cursor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.remote-cursor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform 30ms linear;
+  z-index: 10;
+}
+.remote-cursor .cursor-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+  animation: cursorPulse 1.5s ease-in-out infinite;
+}
+@keyframes cursorPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.remote-cursor .cursor-label {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  background: currentColor;
+}
+
+/* Doodle toolbar */
+.doodle-toolbar {
+  flex-shrink: 0;
+}
+.doodle-toolbar .tool-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.doodle-toolbar .tool-group:last-child { border-bottom: none; }
+.doodle-toolbar .tool-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-right: var(--space-2);
+  white-space: nowrap;
+}
+
+/* Color palette in toolbar */
+.toolbar-colors { display: flex; gap: 4px; flex-wrap: wrap; }
+.toolbar-colors .color-swatch { width: 24px; height: 24px; }
+
+/* Brush size slider */
+.brush-size-wrap { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 120px; }
+.brush-size-wrap label { font-size: 0.65rem; color: var(--text-soft); white-space: nowrap; }
+.brush-size-slider {
+  flex: 1;
+  accent-color: var(--accent);
+  height: 4px;
+}
+
+/* Live doodle users bar */
+.live-doodle-users {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.live-user-dot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: var(--border-width) solid var(--border);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.live-user-dot .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Doodle modal actions */
+.doodle-modal-content .modal-actions,
+.live-doodle-content .modal-actions {
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border-width) solid var(--border);
+  justify-content: space-between;
+}
+
+/* Sticker stamps on canvas */
+.canvas-sticker {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center center;
+  transition: transform 50ms linear;
+}
+.canvas-sticker.dragging { pointer-events: auto; cursor: grab; }
+.canvas-sticker.dragging:active { cursor: grabbing; }
+.canvas-sticker svg { display: block; }
+
+/* Tool cursors */
+.doodle-canvas-wrap[data-tool="pen"] .doodle-canvas { cursor: crosshair; }
+.doodle-canvas-wrap[data-tool="marker"] .doodle-canvas { cursor: crosshair; }
+.doodle-canvas-wrap[data-tool="glitter"] .doodle-canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L13 7H18L14 11L15 16H10L11 11L7 7H12L12 2Z' fill='%23FF8FB8'/%3E%3C/svg%3E") 12 12, crosshair; }
+.doodle-canvas-wrap[data-tool="rainbow"] .doodle-canvas { cursor: crosshair; }
+.doodle-canvas-wrap[data-tool="heart"] .doodle-canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z' fill='%23FF5C9A'/%3E%3C/svg%3E") 12 22, crosshair; }
+.doodle-canvas-wrap[data-tool="eraser"] .doodle-canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M20 20H7L19 8V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4' fill='none' stroke='%238B6B7A' stroke-width='2'/%3E%3C/svg%3E") 12 22, crosshair; }
+.doodle-canvas-wrap[data-tool="sticker"] .doodle-canvas { cursor: grab; }
+.doodle-canvas-wrap[data-tool="sticker"] .doodle-canvas:active { cursor: grabbing; }
+
+/* Loading state for canvas */
+.doodle-canvas.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.doodle-canvas-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+.doodle-canvas-wrap.loading::after {
+  opacity: 1;
+  content: "✨";
+  font-size: 3rem;
+  animation: bounce 1s var(--spring) infinite;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .doodle-modal-content,
+  .live-doodle-content {
+    border-radius: 0;
+    max-height: 100vh;
+    height: 100vh;
+  }
+  .doodle-modal-content .doodle-canvas-wrap {
+    max-height: calc(100vh - 140px);
+  }
+  .live-doodle-content .doodle-canvas-wrap.fullscreen {
+    max-height: calc(100vh - 120px);
+  }
+  .doodle-toolbar { padding: var(--space-2); }
+  .doodle-tool { padding: var(--space-1) var(--space-2); min-width: 52px; font-size: 0.65rem; }
+  .doodle-tool svg { width: 20px; height: 20px; }
+  .toolbar-colors .color-swatch { width: 22px; height: 22px; }
+  .brush-size-wrap { min-width: 100px; }
+  .remote-cursor .cursor-label { font-size: 0.6rem; padding: 1px 6px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .doodle-modal-content .doodle-canvas-wrap { min-height: 200px; }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Pookie Pad",
+  "short_name": "Pookie Pad",
+  "description": "A private, cute, doodle-filled DM for best friends",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF0F6",
+  "theme_color": "#FF5C9A",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["social", "communication", "lifestyle"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Open Chat",
+      "short_name": "Chat",
+      "description": "Open your Pookie Pad chat",
+      "url": "/",
+      "icons": [{ "src": "icons/icon.svg", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
