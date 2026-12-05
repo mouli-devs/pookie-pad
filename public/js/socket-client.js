@@ -264,7 +264,34 @@ const SocketClient = (() => {
   }
 
   function onErrorMsg(data) {
-    Effects.toast(data.message, { type: "error" });
+    // Handle site password error - show the gate
+    if (data.message?.includes("site password") || data.message?.includes("🔐")) {
+      showSitePasswordGate();
+    } else {
+      Effects.toast(data.message, { type: "error" });
+    }
+  }
+
+  function showSitePasswordGate() {
+    const gate = document.getElementById("site-password-gate");
+    const form = document.getElementById("site-password-form");
+    const input = document.getElementById("site-password-input");
+    if (gate && form && input) {
+      gate.classList.remove("hidden");
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const password = input.value;
+        if (password) {
+          gate.classList.add("hidden");
+          input.value = "";
+          // Retry join with the password
+          if (roomCode && currentUser) {
+            currentUser.sitePassword = password;
+            joinRoom(roomCode, currentUser);
+          }
+        }
+      };
+    }
   }
 
   // --- Chat event listeners ---
